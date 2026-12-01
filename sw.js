@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v80-profile-v4';
+const CACHE_NAME = 'zidong-v79-profile-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',

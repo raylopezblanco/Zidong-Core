@@ -389,53 +389,45 @@
             </div>
         </section>
 
-        <!-- PERFIL OBERON v4 · MOBILE RPG -->
-        <section id="profile" class="page profile-v4">
-            <div class="profile-v4-heading"><span class="eyebrow">OBERON · ARCHIVO DE TRIPULANTE</span><h2>Perfil del tripulante</h2><p>Tu identidad y trayectoria dentro del sistema.</p></div>
-            <article class="profile-v4-hero">
-                <div class="profile-v4-avatar"><div class="avatar-large" id="profileAvatar">NU</div><span class="profile-v4-orbit">✦</span></div>
-                <div class="profile-v4-identity"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div></div>
-                <div class="profile-v4-stats">
-                    <div><b id="profileStreak">0 Días</b><small>RACHA</small></div>
-                    <div><b id="profileCompleted">0</b><small>ACTIVIDADES</small></div>
-                    <div><b id="profileRankPos">0</b><small>CERTIFICACIONES</small></div>
+        <!-- PROFILE OBERON v3 -->
+        <section id="profile" class="page profile-v3">
+            <div class="profile-heading"><span class="eyebrow">OBERON PERSONNEL FILE</span><h2>Ficha del tripulante</h2><p>Tu trayectoria dentro del sistema OBERON</p></div>
+            <article class="profile-hero">
+                <div class="profile-hero-orbit"><div class="avatar-large" id="profileAvatar">NU</div></div>
+                <div class="profile-identity"><span class="profile-kicker">IDENTIDAD REGISTRADA</span><h3 id="profileName">New user</h3><span id="profileRankBadge" class="tag">⚡ Cadete</span></div>
+                <div class="profile-stats-grid">
+                    <div class="p-stat"><span id="profileLevel">01</span><small>RANGO</small></div>
+                    <div class="p-stat"><span id="profileStreak">0 Días</span><small>RACHA</small></div>
+                    <div class="p-stat"><span id="profileCompleted">0</span><small>ACTIVIDADES</small></div>
+                    <div class="p-stat"><span id="profileRankPos">0</span><small>CERTIFICACIONES</small></div>
                 </div>
             </article>
-            <article class="cyberdog-cert-alert" id="cyberdogCertAlert" hidden>
-                <img src="cyberdog.gif" alt="Cyberdog, compañero de OBERON" onerror="this.style.display='none'">
-                <div class="cyberdog-cert-copy"><small>MENSAJE DE CYBERDOG</small><strong id="cyberdogCertTitle">¡Nueva certificación disponible!</strong><p id="cyberdogCertText">Has cumplido los requisitos para demostrar tus conocimientos.</p></div>
-                <button type="button" id="cyberdogCertButton" onclick="window.openOberonCertification?.()">VER EXAMEN <span>›</span></button>
-                <button type="button" class="cyberdog-cert-dismiss" id="cyberdogCertDismiss" aria-label="Cerrar notificación">×</button>
-            </article>
-            <div class="profile-v4-summary">
-                <div><small>RANGO ACTUAL</small><b id="profileCurrentRankSummary">Cadete</b></div>
-                <div><small>EXPERIENCIA</small><b id="profileXpSummary">0 XP</b></div>
-                <div><small>ÚLTIMO LOGRO</small><b>Consulta bitácora</b></div>
+            <div class="profile-panel profile-rank-panel">
+                <div class="profile-panel-title"><h3>⚡ PROGRESO DE RANGO</h3><strong id="profileXpValue">0 XP</strong></div>
+                <div id="profileNextRankLabel" class="profile-muted">Siguiente rango: —</div>
+                <div class="profile-track"><div id="profileRankProgressFill"></div></div>
+                <div class="profile-progress-foot"><span id="profileRankProgressText">0% de preparación</span><span id="profileXpRemaining">—</span></div>
             </div>
-            <nav class="profile-nav profile-v4-nav" aria-label="Secciones del perfil">
-                <button class="active" data-profile-tab="competencies" onclick="window.switchProfileSection('competencies')">🧬<span>Matriz de dominio</span></button>
-                <button data-profile-tab="worlds" onclick="window.switchProfileSection('worlds')">🌌<span>Mapa estelar</span></button>
-                <button data-profile-tab="awards" onclick="window.switchProfileSection('awards')">🏆<span>Archivo de honor</span></button>
-                <button data-profile-tab="history" onclick="window.switchProfileSection('history')">📡<span>Bitácora</span></button>
+            <nav class="profile-nav" aria-label="Secciones del perfil">
+                <button class="active" data-profile-tab="competencies" onclick="window.switchProfileSection('competencies')">🧠 Competencias</button>
+                <button data-profile-tab="worlds" onclick="window.switchProfileSection('worlds')">🪐 Mundos</button>
+                <button data-profile-tab="awards" onclick="window.switchProfileSection('awards')">🏆 Reconocimientos</button>
+                <button data-profile-tab="history" onclick="window.switchProfileSection('history')">📜 Historial</button>
             </nav>
             <div class="profile-section" data-profile-section="competencies">
-                <div class="profile-v4-section-banner banner-domain"><span>🧬</span><div><small>REGISTRO DE CAPACIDADES</small><h3>MATRIZ DE DOMINIO</h3><p>Conocimiento demostrado mediante evaluaciones.</p></div></div>
-                <div class="profile-panel"><h3>ESPECIALIDADES</h3><div id="profileSpecialtiesList" class="profile-specialties"></div></div>
-                <div class="profile-panel"><div class="profile-panel-title"><h3>PROTOCOLOS DE CERTIFICACIÓN</h3><small>Credenciales obtenidas</small></div><div id="profileCertificationsList" class="profile-record-list"></div><button type="button" class="profile-cert-open" onclick="window.openOberonCertification?.()">🎓 ABRIR CENTRO DE CERTIFICACIÓN</button></div>
+                <div class="profile-panel"><h3>🧠 DOMINIO POR ESPECIALIDAD</h3><p class="profile-muted">El dominio se obtiene demostrando conocimientos, no solo completando actividades.</p><div id="profileSpecialtiesList" class="profile-specialties"></div></div>
+                <div class="profile-panel"><h3>🎖️ CERTIFICACIONES OBTENIDAS</h3><div id="profileCertificationsList" class="profile-record-list"></div></div>
             </div>
             <div class="profile-section" data-profile-section="worlds" hidden>
-                <div class="profile-v4-section-banner banner-world"><span>🌌</span><div><small>EXPLORACIÓN DEL SISTEMA</small><h3>MAPA ESTELAR</h3><p>Avance calculado con actividades completadas en cada mundo.</p></div></div>
-                <div class="profile-panel"><div id="profileWorldsProgressList" class="profile-world-list"></div></div>
+                <div class="profile-panel"><h3>🪐 EXPLORACIÓN DEL SISTEMA</h3><p class="profile-muted">Avance basado en actividades completadas de cada mundo.</p><div id="profileWorldsProgressList" class="profile-world-list"></div></div>
             </div>
             <div class="profile-section" data-profile-section="awards" hidden>
-                <div class="profile-v4-section-banner banner-awards"><span>🏆</span><div><small>REGISTRO DE MÉRITOS</small><h3>ARCHIVO DE HONOR</h3><p>Logros y medallas desbloqueados durante tu servicio.</p></div></div>
-                <div class="profile-panel"><div class="profile-panel-title"><h3>LOGROS DE TRIPULANTE</h3><small id="achievementsCountLabel"></small></div><div id="profileAchievementsList" class="profile-record-list"></div></div>
-                <div class="profile-panel"><div class="profile-panel-title"><h3>VITRINA DE MEDALLAS</h3><small id="medalsCountLabel"></small></div><p class="profile-muted">Toca una medalla desbloqueada para equiparla.</p><div class="badges-grid" id="badgesContainer"></div></div>
+                <div class="profile-panel"><div class="profile-panel-title"><h3>🏆 LOGROS DE PLANTA</h3><small id="achievementsCountLabel"></small></div><div id="profileAchievementsList" class="profile-record-list"></div></div>
+                <div class="profile-panel"><div class="profile-panel-title"><h3>🏅 VITRINA DE MEDALLAS</h3><small id="medalsCountLabel"></small></div><p class="profile-muted">Toca una medalla desbloqueada para equiparla.</p><div class="badges-grid" id="badgesContainer"></div></div>
             </div>
             <div class="profile-section" data-profile-section="history" hidden>
-                <div class="profile-v4-section-banner banner-history"><span>📡</span><div><small>REGISTRO DE OPERACIONES</small><h3>BITÁCORA</h3><p>Misiones recompensadas y trayectoria de rangos.</p></div></div>
-                <div class="profile-panel"><div class="profile-panel-title"><h3>MISIONES RECOMPENSADAS</h3><strong id="profileMissionsClaimed">0</strong></div><div id="profileMissionXp" class="profile-xp-note">0 XP</div><div id="profileMissionRecent" class="profile-record-list"></div></div>
-                <div class="profile-panel"><h3>TRAYECTORIA DE RANGOS</h3><div id="ranksLadderContainer" class="profile-record-list"></div></div>
+                <div class="profile-panel"><div class="profile-panel-title"><h3>🎯 MISIONES RECOMPENSADAS</h3><strong id="profileMissionsClaimed">0</strong></div><div id="profileMissionXp" class="profile-xp-note">0 XP</div><div id="profileMissionRecent" class="profile-record-list"></div></div>
+                <div class="profile-panel"><h3>📈 TRAYECTORIA DE RANGOS</h3><div id="ranksLadderContainer" class="profile-record-list"></div></div>
             </div>
             <div class="profile-name-edit" onclick="window.editUserNameOnce()"><small id="nameEditNotice">✏️ Toca aquí para editar nombre (1 sola vez)</small></div>
             <button class="back-button" onclick="window.navigateTo('dashboard')">← REGRESAR AL INICIO</button>
@@ -529,7 +521,7 @@
     <script src="certification-data.js?v=1.0"></script>
     <script src="certification-bank.js?v=1.0"></script>
     <script src="certification-engine.js?v=1.0"></script>
-    <script src="certification-ui.js?v=2.0"></script>
+    <script src="certification-ui.js?v=1.0"></script>
     <script src="critical-fail.js?v=63.0"></script>
     <script src="navigation.js?v=63.0"></script>
     <script src="worlds-data.js?v=63.0"></script>
@@ -548,7 +540,7 @@
     <script src="missions-ui.js?v=1.0"></script>
     <script src="achievements-data.js?v=63.0"></script>
     <script src="medals-data.js?v=63.0"></script>
-    <script src="profile-ui.js?v=80.0"></script>
+    <script src="profile-ui.js?v=65.0"></script>
     <script src="leaderboard-ui.js?v=63.0"></script>
     <script src="app.js?v=64.0"></script>
 </body>

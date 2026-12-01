@@ -276,6 +276,29 @@
         });
     }
 
+    let certNoticeDismissed = false;
+    function refreshCyberdogCertificationNotice() {
+        const box = document.getElementById('cyberdogCertAlert');
+        if (!box) return;
+        const progression = window.OBERON_PROGRESSION;
+        const engine = window.OBERON_CERTIFICATION_ENGINE;
+        const ud = getUser();
+        if (!progression || !engine || !ud) { box.hidden = true; return; }
+        const current = progression.getRank(ud);
+        const next = progression.ranks.find(r => r.level === current.level + 1);
+        if (!next) { box.hidden = true; return; }
+        const record = engine.getRecord(next.level);
+        const req = engine.requirements(next);
+        const ready = req.length > 0 && req.every(item => item.ok);
+        if (!ready || record?.passed || certNoticeDismissed) { box.hidden = true; return; }
+        const meta = window.OBERON_CERTIFICATION_DATA?.ranks?.find(r => r.level === next.level);
+        const title = document.getElementById('cyberdogCertTitle');
+        const copy = document.getElementById('cyberdogCertText');
+        if (title) title.textContent = `¡Protocolo ${meta?.name || next.name} disponible!`;
+        if (copy) copy.textContent = 'Has cumplido los requisitos. Es hora de demostrar lo que sabes.';
+        box.hidden = false;
+    }
+
     function renderProfileDossier(ud, rank) {
         const xp = Number(ud.xp) || 0;
         const next = (window.OBERON_PROGRESSION?.ranks || getLadder()).find(r => r.level === rank.level + 1);
@@ -423,6 +446,11 @@
         if (profileLevel) profileLevel.textContent = `0${rank.level}`;
         if (profileStreak) profileStreak.textContent = `${ud.streak || 0} Días`;
         if (profileCompleted) profileCompleted.textContent = (ud.completedActivities || []).length;
+        const rankSummary = document.getElementById('profileCurrentRankSummary');
+        const xpSummary = document.getElementById('profileXpSummary');
+        if (rankSummary) rankSummary.textContent = rank.name;
+        if (xpSummary) xpSummary.textContent = `${(Number(ud.xp) || 0).toLocaleString()} XP`;
+        refreshCyberdogCertificationNotice();
 
         renderProfileDossier(ud, rank);
         renderProfileSections();
@@ -440,6 +468,13 @@
     };
 
     window.renderBadgesGrid = renderBadgesGrid;
+    document.addEventListener('click', event => {
+        if (event.target?.id === 'cyberdogCertDismiss') {
+            certNoticeDismissed = true;
+            const box = document.getElementById('cyberdogCertAlert');
+            if (box) box.hidden = true;
+        }
+    });
 
     window.switchProfileTab = function(tabName) {
         const btnAch = document.getElementById("tabBtnAchievements");

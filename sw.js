@@ -1,8 +1,10 @@
-const CACHE_NAME = 'zidong-v80-profile-v4';
+const CACHE_NAME = 'zidong-v81-profile-v4-1-assets';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './style.css',
+  './Banner%201.jpg',
+  './bg-station.jpg',
   './audio.js',
   './oberon-progression.js',
   './certification-data.js',

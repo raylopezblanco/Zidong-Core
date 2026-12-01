@@ -1,0 +1,7 @@
+OBERON v4.3 — Corrección de identidad y Cyberdog
+
+Sustituye en la raíz: index.html, style.css y sw.js.
+Conserva Banner 1.jpg y bg-station.jpg en la raíz (incluidos aquí).
+IMPORTANTE: cyberdog.gif debe permanecer en la raíz del proyecto; ya se utiliza en la pantalla de carga y esta versión lo coloca también sobre el tubo del fondo. No se incluye porque forma parte de los recursos originales del proyecto.
+
+El banner ahora es el fondo de toda la tarjeta profile-v4-hero; la subtarjeta profile-v4-identity queda transparente y sin borde.

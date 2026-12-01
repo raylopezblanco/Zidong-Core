@@ -1,10 +1,11 @@
-const CACHE_NAME = 'zidong-v82-station-background-fix';
+const CACHE_NAME = 'zidong-v83-identity-banner-cyberdog-scene';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './style.css',
   './Banner%201.jpg',
   './bg-station.jpg',
+  './cyberdog.gif',
   './audio.js',
   './oberon-progression.js',
   './certification-data.js',

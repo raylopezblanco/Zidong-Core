@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v81-profile-v4-1-assets';
+const CACHE_NAME = 'zidong-v82-station-background-fix';
 const STATIC_ASSETS = [
   './',
   './index.html',

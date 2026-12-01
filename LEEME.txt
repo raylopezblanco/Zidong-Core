@@ -1,7 +1,18 @@
-OBERON v4.3 — Corrección de identidad y Cyberdog
+OBERON v4.4 - correccion conservadora
 
-Sustituye en la raíz: index.html, style.css y sw.js.
-Conserva Banner 1.jpg y bg-station.jpg en la raíz (incluidos aquí).
-IMPORTANTE: cyberdog.gif debe permanecer en la raíz del proyecto; ya se utiliza en la pantalla de carga y esta versión lo coloca también sobre el tubo del fondo. No se incluye porque forma parte de los recursos originales del proyecto.
+Sustituye en la raiz del proyecto:
+- index.html
+- style.css
+- sw.js
 
-El banner ahora es el fondo de toda la tarjeta profile-v4-hero; la subtarjeta profile-v4-identity queda transparente y sin borde.
+Conserva en la raiz:
+- Banner 1.jpg
+- bg-station.jpg
+- cyberdog.gif y los demas recursos existentes.
+
+Cambios:
+- Banner 1.jpg queda como fondo de toda la tarjeta exterior .profile-v4-hero.
+- La subcaja .profile-v4-identity queda transparente, sin marco ni fondo propio.
+- Se elimina el Cyberdog global con position:fixed que aparecia arriba y desacomodaba la pantalla.
+- Cyberdog conserva sus apariciones existentes (splash y notificacion) dentro de sus contenedores.
+- Se incrementa cache del Service Worker y version CSS.

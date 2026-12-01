@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v83-identity-banner-cyberdog-scene';
+const CACHE_NAME = 'zidong-v84-identity-banner-fix';
 const STATIC_ASSETS = [
   './',
   './index.html',

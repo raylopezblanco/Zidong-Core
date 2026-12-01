@@ -1248,15 +1248,18 @@ body.lab-detail-open{overflow:hidden}
 .profile-v4 .profile-v4-identity:before{display:none !important}
 .profile-v4 .profile-v4-stats>div{background:rgba(2,8,20,.62) !important;border-color:rgba(150,220,255,.20) !important}
 .profile-v4 .profile-v4-avatar{background:rgba(4,14,31,.72)}
-/* Cyberdog appears as a scene element, sitting on the upper rim of the station tube. */
-.station-cyberdog{
-  position:fixed; z-index:2; pointer-events:none; user-select:none;
-  width:clamp(92px,27vw,154px); height:auto; object-fit:contain;
-  left:50%; top:clamp(205px,34vh,330px);
-  transform:translate(-50%,-72%);
-  filter:drop-shadow(0 5px 9px rgba(0,0,0,.72)) drop-shadow(0 0 10px rgba(0,210,255,.35));
+
+
+/* OBERON v4.4: Banner fills the complete outer identity card. */
+.profile-v4 .profile-v4-hero{
+  background-image:linear-gradient(90deg,rgba(3,9,22,.72),rgba(3,9,22,.28) 58%,rgba(3,9,22,.62)),url("Banner%201.jpg") !important;
+  background-position:center 43% !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
 }
-@media (max-width:480px){
- .station-cyberdog{width:clamp(88px,29vw,124px);top:32vh}
+.profile-v4 .profile-v4-identity{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
 }
-@media (prefers-reduced-motion:reduce){.station-cyberdog{animation:none}}

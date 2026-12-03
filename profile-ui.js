@@ -79,6 +79,7 @@
             return {
                 id: w.id,
                 icon: w.icon,
+                image: w.id === "world_1" ? "Medalla%20Rayo.jpg" : null,
                 name: w.boss?.badgeName || w.title,
                 unlocked: lastAct ? completed.includes(lastAct.id) : false,
                 lockedMsg: "Esta medalla aún está bloqueada. ¡Supera el checkpoint del mundo para desbloquearla!"
@@ -139,8 +140,11 @@
             badgeEl.style.textAlign = "center";
             badgeEl.style.cursor = m.unlocked ? "pointer" : "default";
 
+            const medalVisual = m.image
+                ? `<img class="medal-art" src="${m.image}" alt="${m.name}" style="${m.unlocked ? "" : "filter:grayscale(1) opacity(.35);"}">`
+                : `<div style="font-size:24px; display:block; margin-bottom:4px; filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? m.icon : "🔒"}</div>`;
             badgeEl.innerHTML = `
-                <div style="font-size:24px; display:block; margin-bottom:4px; filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? m.icon : "🔒"}</div>
+                ${m.unlocked ? medalVisual : '<div style="font-size:24px;display:block;margin-bottom:4px;opacity:.4">🔒</div>'}
                 <span style="font-size:8px; color:#fff; font-weight:700; display:block; line-height:1.2;">${m.name}</span>
                 ${isEquipped ? '<small style="color:var(--gold); font-size:7px; font-weight:900; display:block; margin-top:2px;">EN USO ⚡</small>' : ""}
             `;
@@ -375,6 +379,40 @@
     }
 
     window.renderProfileSections = renderProfileSections;
+
+    function isElectricWorldComplete(ud) {
+        const completed = Array.isArray(ud?.completedActivities) ? ud.completedActivities : [];
+        const world = getWorldsList().find(w => w.id === "world_1");
+        const activities = Array.isArray(world?.activities) ? world.activities : [];
+        return activities.length > 0 && activities.every(a => completed.includes(a.id));
+    }
+
+    function updateOberonBannerUI(ud) {
+        const card = document.getElementById("profileIdentityCard");
+        const button = document.getElementById("profileBannerSelect");
+        if (!card || !button) return;
+        const unlocked = isElectricWorldComplete(ud);
+        const selected = localStorage.getItem("oberon_selected_banner") === "banner2" && unlocked;
+        card.classList.toggle("banner-reward-2", selected);
+        button.disabled = !unlocked;
+        button.textContent = !unlocked
+            ? "🔒 Banner 2 · Completa Mundo Eléctrico"
+            : (selected ? "✓ Banner 2 equipado · Cambiar a Banner 1" : "🏅 Recompensa desbloqueada · Equipar Banner 2");
+        button.title = unlocked ? "Alternar entre Banner 1 y Banner 2" : "Completa todas las actividades del Mundo Eléctrico para desbloquearlo";
+    }
+
+    window.toggleOberonBanner = function() {
+        const ud = getUser();
+        if (!isElectricWorldComplete(ud)) {
+            if (typeof window.showCyberAlert === "function") window.showCyberAlert("BANNER BLOQUEADO", "Completa todas las actividades del Mundo Eléctrico para obtener el Banner 2.", "🔒");
+            return;
+        }
+        const next = localStorage.getItem("oberon_selected_banner") === "banner2" ? "banner1" : "banner2";
+        localStorage.setItem("oberon_selected_banner", next);
+        updateOberonBannerUI(ud);
+        if (typeof window.triggerHaptic === "function") window.triggerHaptic("win");
+        if (typeof window.showCyberAlert === "function") window.showCyberAlert("IDENTIDAD ACTUALIZADA", next === "banner2" ? "¡Banner 2 equipado! Recompensa del Mundo Eléctrico." : "Banner 1 restaurado.", "🏅");
+    };
 
     window.updateProfile = function() {
         const ud = getUser();

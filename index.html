@@ -9,7 +9,7 @@
     
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon-192.png">
-    <link rel="stylesheet" href="style.css?v=64.3">
+    <link rel="stylesheet" href="style.css?v=65.0">
 </head>
 <body>
     <!-- PANTALLA DE CARGA -->
@@ -142,6 +142,7 @@
 
             <!-- TARJETA MISIONES DIARIAS -->
             <article class="daily-mission-card tight-mission" onclick="window.toggleDailyMissionsModal()">
+                <img class="cyber-cat-mascot" src="cyber_cat.gif" alt="Cyber Cat, asistente de misiones" loading="lazy">
                 <div class="mission-header">
                     <div>
                         <span class="eyebrow">DAILY MISSION</span>
@@ -393,7 +394,7 @@
             <div class="profile-v4-heading"><span class="eyebrow">OBERON · ARCHIVO DE TRIPULANTE</span><h2>Perfil del tripulante</h2><p>Tu identidad y trayectoria dentro del sistema.</p></div>
             <article class="profile-v4-hero">
                 <div class="profile-v4-avatar"><div class="avatar-large" id="profileAvatar">NU</div><span class="profile-v4-orbit">✦</span></div>
-                <div class="profile-v4-identity"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div></div>
+                <div class="profile-v4-identity" id="profileIdentityCard"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div><button type="button" class="profile-banner-select" id="profileBannerSelect" onclick="window.toggleOberonBanner()">🔒 Banner 2 · Completa Mundo Eléctrico</button></div>
                 <div class="profile-v4-stats">
                     <div><b id="profileStreak">0 Días</b><small>RACHA</small></div>
                     <div><b id="profileCompleted">0</b><small>ACTIVIDADES</small></div>

@@ -93,6 +93,7 @@ window.ZidongMedals = [
             list.push({
                 id: w.id,
                 icon: w.icon,
+                image: w.id === "world_1" ? "Medalla%20Rayo.jpg" : null,
                 name: w.boss?.badgeName || w.title,
                 unlocked,
                 lockedMsg: "Esta medalla aún está bloqueada. ¡Supera el checkpoint del mundo para desbloquearla!"

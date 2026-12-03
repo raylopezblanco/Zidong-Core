@@ -1263,3 +1263,19 @@ body.lab-detail-open{overflow:hidden}
   border-radius:0 !important;
   box-shadow:none !important;
 }
+
+
+/* OBERON v4.5 — banners temáticos de Home y Cyber Cat */
+#btnOpenCareerMode{background-image:linear-gradient(90deg,rgba(4,20,29,.92),rgba(4,20,29,.45)),url("Banner%20Mundos.jpg")!important;background-position:center;background-size:cover!important;border-color:rgba(66,221,190,.55)!important}
+.arcade-mode{background-image:linear-gradient(90deg,rgba(35,5,12,.88),rgba(35,5,12,.35)),url("Banner%20Survival.jpg")!important;background-position:center;background-size:cover!important}
+.swap-mode-card{background-image:linear-gradient(90deg,rgba(7,15,35,.90),rgba(7,15,35,.32)),url("Banner%20Puzzle.jpg")!important;background-position:center;background-size:cover!important}
+.vs-card{background-image:linear-gradient(90deg,rgba(13,8,35,.90),rgba(13,8,35,.30)),url("Banner%20PVP.jpg")!important;background-position:center;background-size:cover!important}
+.tight-mission{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(5,17,31,.90),rgba(5,17,31,.56)),url("Banner%20DayliMission.jpg")!important;background-position:center;background-size:cover!important}
+.tight-mission .mission-header,.tight-mission .progress-bar-container,.tight-mission .mission-footer{position:relative;z-index:2}
+.cyber-cat-mascot{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:66px;height:66px;object-fit:contain;z-index:1;filter:drop-shadow(0 0 9px rgba(0,220,255,.55));pointer-events:none}
+.tight-mission .mission-header>div{padding-right:66px}
+.profile-banner-select{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:7px 10px;border:1px solid rgba(120,220,255,.65);border-radius:8px;background:rgba(3,12,26,.78);color:#dff8ff;font-size:8px;font-weight:900;letter-spacing:.4px}
+.profile-banner-select:disabled{opacity:.65;cursor:not-allowed}
+.profile-v4-identity.banner-reward-2{background-image:linear-gradient(90deg,rgba(3,9,22,.72),rgba(3,9,22,.28) 58%,rgba(3,9,22,.62)),url("Banner%202.jpg")!important;background-position:center 50%!important;background-size:cover!important}
+.medal-art{width:38px;height:38px;display:block;margin:0 auto 4px;object-fit:contain;border-radius:6px;filter:drop-shadow(0 0 5px rgba(0,220,255,.28))}
+@media(max-width:360px){.cyber-cat-mascot{width:55px;height:55px;right:6px}.tight-mission .mission-header>div{padding-right:57px}.profile-banner-select{font-size:7px}}

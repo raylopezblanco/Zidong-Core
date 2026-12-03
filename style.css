@@ -75,26 +75,33 @@ body { background: transparent; }
 .page { display: none; width: 100%; }
 .page.active { display: block; width: 100%; }
 
-/* BATERÍA XP EQUILIBRADA Y LEGIBLE */
+/* PROGRESO DE RANGO COMPACTO */
 .home-energy-battery {
-    width: 100%;
-    background: linear-gradient(135deg, rgba(17, 31, 53, 0.95), rgba(8, 20, 38, 0.95));
-    border: 1.5px solid rgba(0, 245, 155, 0.35);
-    border-radius: 12px; padding: 10px 14px; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 12px; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    width: 100%; text-align: left; color: inherit; font: inherit;
+    background: linear-gradient(110deg, rgba(17,31,53,.96), rgba(8,20,38,.96));
+    border: 1.5px solid rgba(49,207,235,.38); border-radius: 10px;
+    padding: 8px 11px; margin: 0 0 7px; display: block; cursor: pointer;
+    box-shadow: 0 3px 11px rgba(0,0,0,.28); transition: border-color .2s, box-shadow .2s;
 }
-.battery-body {
-    width: 44px; height: 22px; border: 2px solid #00f59b; border-radius: 5px; padding: 2px; background: #06111f; position: relative; flex-shrink: 0;
-}
-.battery-level-fill { height: 100%; background: linear-gradient(90deg, #00f59b, #27d8e8); border-radius: 2px; }
-.battery-info-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.battery-title-row { display: flex; justify-content: space-between; align-items: center; }
-.battery-label { font-size: 10.5px; font-weight: 800; color: #00f59b; }
-.battery-xp-val { font-size: 13px; font-weight: 900; color: #fff; }
-.battery-sub-row { display: flex; justify-content: space-between; align-items: center; }
-.battery-sub-row small { font-size: 9px; color: var(--muted); }
-.battery-pct-tag { color: var(--cyan); font-weight: 700; }
+.home-energy-battery:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.battery-info-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.battery-title-row, .battery-sub-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.battery-label { font-size: 9px; font-weight: 900; letter-spacing: .65px; color: var(--cyan, #27d8e8); }
+.battery-xp-val { font-size: 12px; font-weight: 900; color: #fff; white-space: nowrap; }
+.battery-sub-row small { font-size: 8px; color: var(--muted, #9aacc2); }
+.battery-pct-tag { color: var(--cyan, #27d8e8) !important; font-weight: 800; }
+.battery-progress-track { height: 4px; margin-top: 3px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,.10); }
+.battery-level-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #27d8e8, #55f0c0); transition: width .35s ease; }
+.rank-ready-label { display: none; margin-top: 3px; font-size: 8px; line-height: 1.2; font-weight: 1000; letter-spacing: 1px; color: #8cffb5; text-align: right; }
+.home-energy-battery.rank-exam-ready { border-color: #55ff91; animation: rankReadyPulse 1.15s ease-in-out infinite; box-shadow: 0 0 7px rgba(65,255,132,.45), inset 0 0 8px rgba(65,255,132,.08); }
+.home-energy-battery.rank-exam-ready .battery-label,
+.home-energy-battery.rank-exam-ready .battery-pct-tag,
+.home-energy-battery.rank-exam-ready .rank-ready-label { color: #8cffb5 !important; }
+.home-energy-battery.rank-exam-ready .rank-ready-label { display: block; }
+.home-energy-battery.rank-exam-ready .battery-progress-track { background: rgba(85,255,145,.18); }
+.home-energy-battery.rank-exam-ready .battery-level-fill { background: #65ff9b; box-shadow: 0 0 8px #65ff9b; }
+@keyframes rankReadyPulse { 0%,100% { border-color: rgba(85,255,145,.65); } 50% { border-color: #65ff9b; box-shadow: 0 0 13px rgba(65,255,132,.75), inset 0 0 10px rgba(65,255,132,.12); } }
+@media (prefers-reduced-motion: reduce) { .home-energy-battery.rank-exam-ready { animation: none; border-color: #65ff9b; box-shadow: 0 0 8px rgba(65,255,132,.55); } }
 
 /* UNIFICACIÓN ABSOLUTA DE LAS 4 TARJETAS DEL HOME */
 .home-top-grid, .home-secondary-grid {
@@ -1032,8 +1039,6 @@ button{touch-action:manipulation}
 .home-energy-battery,.tight-mission,.profile-card,.planet-menu-item,.path-step,.rank-ladder-card,.lb-my-card,.comp-card,.swap-arena-card,.swap-mode-card,.career-zig-card,.career-quote-box,.hmi-alarm-scanner-box,.cf-view-container,.modal-box{
  background:linear-gradient(150deg,rgba(20,39,62,.98),rgba(11,25,43,.98));border:1px solid rgba(112,183,211,.25);border-radius:var(--radius-card);box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)
 }
-.home-energy-battery{padding:14px 16px;gap:14px;border-color:rgba(101,224,177,.35)}
-.battery-label,.battery-pct-tag{font-size:11px}.battery-xp-val{font-size:16px}.battery-sub-row small{font-size:10px}
 .home-top-grid,.home-secondary-grid{gap:10px!important;margin:10px 0!important}
 .sub-mode-card{height:auto!important;min-height:88px!important;max-height:none!important;padding:13px!important;border-radius:16px!important;justify-content:center!important;gap:4px;border:1px solid rgba(112,183,211,.24)!important;box-shadow:0 7px 18px rgba(0,0,0,.16)}
 .sub-mode-card h4{font-size:13px!important;white-space:normal!important;line-height:1.25!important}.sub-mode-card p{font-size:10px!important;white-space:normal!important;line-height:1.35!important}
@@ -1263,19 +1268,3 @@ body.lab-detail-open{overflow:hidden}
   border-radius:0 !important;
   box-shadow:none !important;
 }
-
-
-/* OBERON v4.5 — banners temáticos de Home y Cyber Cat */
-#btnOpenCareerMode{background-image:linear-gradient(90deg,rgba(4,20,29,.92),rgba(4,20,29,.45)),url("Banner%20Mundos.jpg")!important;background-position:center;background-size:cover!important;border-color:rgba(66,221,190,.55)!important}
-.arcade-mode{background-image:linear-gradient(90deg,rgba(35,5,12,.88),rgba(35,5,12,.35)),url("Banner%20Survival.jpg")!important;background-position:center;background-size:cover!important}
-.swap-mode-card{background-image:linear-gradient(90deg,rgba(7,15,35,.90),rgba(7,15,35,.32)),url("Banner%20Puzzle.jpg")!important;background-position:center;background-size:cover!important}
-.vs-card{background-image:linear-gradient(90deg,rgba(13,8,35,.90),rgba(13,8,35,.30)),url("Banner%20PVP.jpg")!important;background-position:center;background-size:cover!important}
-.tight-mission{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(5,17,31,.90),rgba(5,17,31,.56)),url("Banner%20DayliMission.jpg")!important;background-position:center;background-size:cover!important}
-.tight-mission .mission-header,.tight-mission .progress-bar-container,.tight-mission .mission-footer{position:relative;z-index:2}
-.cyber-cat-mascot{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:66px;height:66px;object-fit:contain;z-index:1;filter:drop-shadow(0 0 9px rgba(0,220,255,.55));pointer-events:none}
-.tight-mission .mission-header>div{padding-right:66px}
-.profile-banner-select{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:7px 10px;border:1px solid rgba(120,220,255,.65);border-radius:8px;background:rgba(3,12,26,.78);color:#dff8ff;font-size:8px;font-weight:900;letter-spacing:.4px}
-.profile-banner-select:disabled{opacity:.65;cursor:not-allowed}
-.profile-v4-identity.banner-reward-2{background-image:linear-gradient(90deg,rgba(3,9,22,.72),rgba(3,9,22,.28) 58%,rgba(3,9,22,.62)),url("Banner%202.jpg")!important;background-position:center 50%!important;background-size:cover!important}
-.medal-art{width:38px;height:38px;display:block;margin:0 auto 4px;object-fit:contain;border-radius:6px;filter:drop-shadow(0 0 5px rgba(0,220,255,.28))}
-@media(max-width:360px){.cyber-cat-mascot{width:55px;height:55px;right:6px}.tight-mission .mission-header>div{padding-right:57px}.profile-banner-select{font-size:7px}}

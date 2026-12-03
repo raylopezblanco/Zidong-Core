@@ -9,7 +9,7 @@
     
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon-192.png">
-    <link rel="stylesheet" href="style.css?v=65.0">
+    <link rel="stylesheet" href="style.css?v=64.3">
 </head>
 <body>
     <!-- PANTALLA DE CARGA -->
@@ -58,26 +58,23 @@
     <main class="app-shell">
         <!-- 1. DASHBOARD (HOME) -->
         <section id="dashboard" class="page active">
-            <!-- BATERÍA XP EQUILIBRADA -->
-            <div class="home-energy-battery" onclick="window.navigateTo('ranksLadderPage')">
-                <div class="battery-head-shell">
-                    <div class="battery-terminal-node"></div>
-                    <div class="battery-body">
-                        <div class="battery-level-fill" id="homeBatteryFill" style="width: 45%;"></div>
-                        <div class="battery-inner-shine"></div>
-                    </div>
-                </div>
+            <!-- PROGRESO DE RANGO: compacto; se ilumina al desbloquear certificación -->
+            <button type="button" class="home-energy-battery" id="homeRankProgress" onclick="window.navigateTo('ranksLadderPage')" aria-label="Consultar progreso y certificación de rango">
                 <div class="battery-info-text">
                     <div class="battery-title-row">
-                        <span class="battery-label">⚡ ENERGÍA XP EN LÍNEA:</span>
+                        <span class="battery-label" id="homeBatteryLabel">⚡ PROGRESO DE RANGO</span>
                         <strong id="homeBatteryXpValue" class="battery-xp-val">1,850 XP</strong>
                     </div>
                     <div class="battery-sub-row">
-                        <small id="homeBatteryRank">Rango 01: Becario</small>
-                        <small id="homeBatteryPercent" class="battery-pct-tag">100% carga</small>
+                        <small id="homeBatteryRank">Rango 01: Cadete</small>
+                        <small id="homeBatteryPercent" class="battery-pct-tag">Preparación 0%</small>
                     </div>
+                    <div class="battery-progress-track" role="progressbar" aria-label="Requisitos para el siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="battery-level-fill" id="homeBatteryFill" style="width: 0%;"></div>
+                    </div>
+                    <span class="rank-ready-label" id="homeRankReadyLabel" aria-live="polite">SIGUIENTE RANGO EN PROGRESO</span>
                 </div>
-            </div>
+            </button>
 
             <!-- TARJETAS PRINCIPALES UNIFICADAS -->
             <div class="main-modes-grid home-top-grid">
@@ -142,7 +139,6 @@
 
             <!-- TARJETA MISIONES DIARIAS -->
             <article class="daily-mission-card tight-mission" onclick="window.toggleDailyMissionsModal()">
-                <img class="cyber-cat-mascot" src="cyber_cat.gif" alt="Cyber Cat, asistente de misiones" loading="lazy">
                 <div class="mission-header">
                     <div>
                         <span class="eyebrow">DAILY MISSION</span>
@@ -394,7 +390,7 @@
             <div class="profile-v4-heading"><span class="eyebrow">OBERON · ARCHIVO DE TRIPULANTE</span><h2>Perfil del tripulante</h2><p>Tu identidad y trayectoria dentro del sistema.</p></div>
             <article class="profile-v4-hero">
                 <div class="profile-v4-avatar"><div class="avatar-large" id="profileAvatar">NU</div><span class="profile-v4-orbit">✦</span></div>
-                <div class="profile-v4-identity" id="profileIdentityCard"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div><button type="button" class="profile-banner-select" id="profileBannerSelect" onclick="window.toggleOberonBanner()">🔒 Banner 2 · Completa Mundo Eléctrico</button></div>
+                <div class="profile-v4-identity"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div></div>
                 <div class="profile-v4-stats">
                     <div><b id="profileStreak">0 Días</b><small>RACHA</small></div>
                     <div><b id="profileCompleted">0</b><small>ACTIVIDADES</small></div>
@@ -548,7 +544,7 @@
     <script src="missions-ui.js?v=1.0"></script>
     <script src="achievements-data.js?v=63.0"></script>
     <script src="medals-data.js?v=63.0"></script>
-    <script src="profile-ui.js?v=80.0"></script>
+    <script src="profile-ui.js?v=81.0"></script>
     <script src="leaderboard-ui.js?v=63.0"></script>
     <script src="app.js?v=64.0"></script>
 </body>

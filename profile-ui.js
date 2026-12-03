@@ -79,7 +79,6 @@
             return {
                 id: w.id,
                 icon: w.icon,
-                image: w.id === "world_1" ? "Medalla%20Rayo.jpg" : null,
                 name: w.boss?.badgeName || w.title,
                 unlocked: lastAct ? completed.includes(lastAct.id) : false,
                 lockedMsg: "Esta medalla aún está bloqueada. ¡Supera el checkpoint del mundo para desbloquearla!"
@@ -140,11 +139,8 @@
             badgeEl.style.textAlign = "center";
             badgeEl.style.cursor = m.unlocked ? "pointer" : "default";
 
-            const medalVisual = m.image
-                ? `<img class="medal-art" src="${m.image}" alt="${m.name}" style="${m.unlocked ? "" : "filter:grayscale(1) opacity(.35);"}">`
-                : `<div style="font-size:24px; display:block; margin-bottom:4px; filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? m.icon : "🔒"}</div>`;
             badgeEl.innerHTML = `
-                ${m.unlocked ? medalVisual : '<div style="font-size:24px;display:block;margin-bottom:4px;opacity:.4">🔒</div>'}
+                <div style="font-size:24px; display:block; margin-bottom:4px; filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? m.icon : "🔒"}</div>
                 <span style="font-size:8px; color:#fff; font-weight:700; display:block; line-height:1.2;">${m.name}</span>
                 ${isEquipped ? '<small style="color:var(--gold); font-size:7px; font-weight:900; display:block; margin-top:2px;">EN USO ⚡</small>' : ""}
             `;
@@ -380,40 +376,6 @@
 
     window.renderProfileSections = renderProfileSections;
 
-    function isElectricWorldComplete(ud) {
-        const completed = Array.isArray(ud?.completedActivities) ? ud.completedActivities : [];
-        const world = getWorldsList().find(w => w.id === "world_1");
-        const activities = Array.isArray(world?.activities) ? world.activities : [];
-        return activities.length > 0 && activities.every(a => completed.includes(a.id));
-    }
-
-    function updateOberonBannerUI(ud) {
-        const card = document.getElementById("profileIdentityCard");
-        const button = document.getElementById("profileBannerSelect");
-        if (!card || !button) return;
-        const unlocked = isElectricWorldComplete(ud);
-        const selected = localStorage.getItem("oberon_selected_banner") === "banner2" && unlocked;
-        card.classList.toggle("banner-reward-2", selected);
-        button.disabled = !unlocked;
-        button.textContent = !unlocked
-            ? "🔒 Banner 2 · Completa Mundo Eléctrico"
-            : (selected ? "✓ Banner 2 equipado · Cambiar a Banner 1" : "🏅 Recompensa desbloqueada · Equipar Banner 2");
-        button.title = unlocked ? "Alternar entre Banner 1 y Banner 2" : "Completa todas las actividades del Mundo Eléctrico para desbloquearlo";
-    }
-
-    window.toggleOberonBanner = function() {
-        const ud = getUser();
-        if (!isElectricWorldComplete(ud)) {
-            if (typeof window.showCyberAlert === "function") window.showCyberAlert("BANNER BLOQUEADO", "Completa todas las actividades del Mundo Eléctrico para obtener el Banner 2.", "🔒");
-            return;
-        }
-        const next = localStorage.getItem("oberon_selected_banner") === "banner2" ? "banner1" : "banner2";
-        localStorage.setItem("oberon_selected_banner", next);
-        updateOberonBannerUI(ud);
-        if (typeof window.triggerHaptic === "function") window.triggerHaptic("win");
-        if (typeof window.showCyberAlert === "function") window.showCyberAlert("IDENTIDAD ACTUALIZADA", next === "banner2" ? "¡Banner 2 equipado! Recompensa del Mundo Eléctrico." : "Banner 1 restaurado.", "🏅");
-    };
-
     window.updateProfile = function() {
         const ud = getUser();
         if (!ud) return;
@@ -430,6 +392,9 @@
         const batteryXp = document.getElementById("homeBatteryXpValue");
         const batteryRank = document.getElementById("homeBatteryRank");
         const batteryPct = document.getElementById("homeBatteryPercent");
+        const rankProgress = document.getElementById("homeRankProgress");
+        const rankReadyLabel = document.getElementById("homeRankReadyLabel");
+        const batteryLabel = document.getElementById("homeBatteryLabel");
 
         if (topUser) topUser.textContent = ud.name;
         if (topAvatar) {
@@ -456,12 +421,18 @@
             const span = nextRank.minXp - rank.minXp;
             pct = Math.min(100, Math.max(0, Math.round((((ud.xp || 0) - rank.minXp) / Math.max(1, span)) * 100)));
         }
-        if (batteryFill) {
-            batteryFill.style.width = `${pct}%`;
-            batteryFill.style.background = "var(--green, #00f59b)";
-            batteryFill.style.height = "100%";
+        if (batteryFill) batteryFill.style.width = `${pct}%`;
+        const nextLevel = nextRank?.level;
+        const examReady = !!(nextLevel && window.OBERON_CERTIFICATION_ENGINE?.canAttempt?.(nextLevel));
+        if (rankProgress) {
+            rankProgress.classList.toggle("rank-exam-ready", examReady);
+            rankProgress.setAttribute("aria-label", examReady ? "Examen de ascenso disponible. Abrir certificaciones." : "Consultar progreso y certificación de rango");
         }
+        if (batteryLabel) batteryLabel.textContent = examReady ? "⚡ CERTIFICACIÓN DESBLOQUEADA" : "⚡ PROGRESO DE RANGO";
+        if (rankReadyLabel) rankReadyLabel.textContent = examReady ? "ASCENSO DISPONIBLE · PRESENTAR EXAMEN" : "SIGUIENTE RANGO EN PROGRESO";
         if (batteryPct) batteryPct.textContent = nextRank ? `${pct}% preparación` : "Rango máximo";
+        const progressTrack = batteryFill?.parentElement;
+        if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(pct));
 
         const profileName = document.getElementById("profileName");
         const profileAvatar = document.getElementById("profileAvatar");

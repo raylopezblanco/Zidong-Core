@@ -1,17 +1,9 @@
-const CACHE_NAME = 'zidong-v85-home-banners-cybercat';
+const CACHE_NAME = 'zidong-v86-home-rank-progress';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './style.css',
   './Banner%201.jpg',
-  './Banner%202.jpg',
-  './Banner%20DayliMission.jpg',
-  './Banner%20Mundos.jpg',
-  './Banner%20PVP.jpg',
-  './Banner%20Puzzle.jpg',
-  './Banner%20Survival.jpg',
-  './Medalla%20Rayo.jpg',
-  './cyber_cat.gif',
   './bg-station.jpg',
   './cyberdog.gif',
   './audio.js',
@@ -39,6 +31,7 @@ const STATIC_ASSETS = [
   './academy-engine.js',
   './academy-module.js',
   './Panda%20Shifu.gif',
+  './Hanzi%20Tortuga.png',
   './hanzi-swap.js',
   './vs-battle.js',
   './career-mode.js',

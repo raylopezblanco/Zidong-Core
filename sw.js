@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v86-home-rank-progress';
+const CACHE_NAME = 'zidong-v87-presentation-card-picker';
 const STATIC_ASSETS = [
   './',
   './index.html',

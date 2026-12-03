@@ -6,6 +6,37 @@
 (() => {
     "use strict";
 
+
+    const PRESENTATION_CARD_KEY = "zidong_presentation_card";
+    const presentationCardAssets = { "1": "Banner%201.jpg", "2": "Banner%202.jpg" };
+    function applyPresentationCard() {
+        const selected = localStorage.getItem(PRESENTATION_CARD_KEY) === "2" ? "2" : "1";
+        const hero = document.querySelector(".profile-v4 .profile-v4-hero");
+        if (hero) hero.style.setProperty("background-image", `linear-gradient(90deg,rgba(3,9,22,.72),rgba(3,9,22,.28) 58%,rgba(3,9,22,.62)),url("${presentationCardAssets[selected]}")`, "important");
+        document.querySelectorAll("[data-presentation-card]").forEach(option => {
+            const active = option.dataset.presentationCard === selected;
+            option.classList.toggle("selected", active);
+            option.setAttribute("aria-pressed", String(active));
+        });
+    }
+    window.openPresentationCardPicker = function() {
+        const modal = document.getElementById("presentationCardModal");
+        if (!modal) return;
+        applyPresentationCard();
+        modal.style.display = "flex";
+    };
+    window.closePresentationCardPicker = function() {
+        const modal = document.getElementById("presentationCardModal");
+        if (modal) modal.style.display = "none";
+    };
+    window.selectPresentationCard = function(id) {
+        if (!presentationCardAssets[id]) return;
+        localStorage.setItem(PRESENTATION_CARD_KEY, id);
+        applyPresentationCard();
+        if (typeof window.triggerHaptic === "function") window.triggerHaptic("success");
+        window.closePresentationCardPicker();
+    };
+
     const DEFAULT_RANKS = [
         { level: 1, name: "Becario de Planta", minXp: 0 },
         { level: 2, name: "Operador Junior", minXp: 300 },
@@ -513,6 +544,8 @@
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
+            applyPresentationCard();
+            applyPresentationCard();
             if (typeof window.updateProfile === "function") window.updateProfile();
         });
     } else {

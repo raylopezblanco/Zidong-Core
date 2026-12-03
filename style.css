@@ -1268,3 +1268,25 @@ body.lab-detail-open{overflow:hidden}
   border-radius:0 !important;
   box-shadow:none !important;
 }
+
+
+/* OBERON · Selector de tarjeta de presentación */
+.profile-v4-identity{cursor:pointer;transition:filter .2s ease}
+.profile-v4-identity:focus-visible{outline:2px solid #00f59b;outline-offset:3px;border-radius:8px}
+.presentation-edit-hint{display:inline-block;position:relative;z-index:2;margin-top:8px;padding:4px 7px;border:1px solid #00e5ff88;border-radius:6px;background:#061426bb;color:#7cecff;font:800 7px monospace;letter-spacing:.7px}
+.presentation-card-modal{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,7,17,.88);backdrop-filter:blur(9px)}
+.presentation-card-dialog{position:relative;width:min(440px,100%);max-height:90%;overflow:auto;padding:22px 17px 17px;border:1px solid #00d9ff88;border-radius:18px;background:linear-gradient(150deg,#102844,#071321 72%);box-shadow:0 0 30px #00d9ff22,0 18px 50px #000a;text-align:center}
+.presentation-card-close{position:absolute;right:10px;top:8px;width:34px;height:34px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0d;color:#dcecff;font-size:23px}
+.presentation-card-eyebrow{color:#6deaff;font:900 8px monospace;letter-spacing:1.5px}
+.presentation-card-dialog h2{margin:8px 28px 6px;color:#fff;font-size:18px;line-height:1.25}
+.presentation-card-dialog>p{margin:0 0 16px;color:#a9bfd3;font-size:10px}
+.presentation-card-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presentation-card-option{position:relative;min-width:0;padding:6px 6px 10px;border:1px solid #ffffff26;border-radius:12px;background:#06101f;color:#fff;text-align:left;overflow:hidden}
+.presentation-card-option img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:7px;margin-bottom:9px}
+.presentation-card-option span{display:block;color:#6deaff;font:800 7px monospace;letter-spacing:.8px}
+.presentation-card-option b{display:block;margin-top:4px;font-size:11px}
+.presentation-card-option.selected{border:2px solid #00f59b;padding:5px 5px 9px;box-shadow:0 0 15px #00f59b44}
+.presentation-card-check{display:none;position:absolute;right:10px;top:10px;width:23px;height:23px;border-radius:50%;background:#00f59b;color:#032016;font-style:normal;font-weight:1000;text-align:center;line-height:23px}
+.presentation-card-option.selected .presentation-card-check{display:block}
+.presentation-card-foot{margin-top:14px;color:#829bb4;font-size:9px}
+@media(max-width:360px){.presentation-card-dialog{padding:20px 12px 14px}.presentation-card-options{gap:7px}.presentation-card-option b{font-size:10px}}

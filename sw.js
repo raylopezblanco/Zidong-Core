@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v88-fix-pack';
+const CACHE_NAME = 'zidong-v89-home-fit-npc-test';
 const STATIC_ASSETS = [
   './',
   './index.html',

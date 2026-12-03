@@ -153,7 +153,7 @@
             row.innerHTML = `
                 <div style="display:flex; align-items:center; gap:10px;">
                     <span style="font-weight:900; font-size:12px; color:${posColor};">#0${item.rank}</span>
-                    <strong style="font-size:12px; color:${item.isMe ? "var(--green)" : "#fff"};">${item.name} ${item.isMe ? "(Tú)" : ""}</strong>
+                    <strong style="font-size:12px; color:${item.isMe ? "var(--green)" : "#fff"};">${item.name}</strong>
                 </div>
                 <span style="font-weight:900; font-size:12px; color:${meta.accent};">${meta.formatVal(item)}</span>
             `;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v89-home-fit-npc-test';
+const CACHE_NAME = 'zidong-v90-home-scale-brand-cleanup';
 const STATIC_ASSETS = [
   './',
   './index.html',

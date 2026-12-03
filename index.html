@@ -39,7 +39,7 @@
         <div class="brand">
             <span class="brand-icon">龍</span>
             <div>
-                <h1>ZIDONG CORE</h1>
+                <h1><button type="button" class="brand-home-button" onclick="window.navigateTo('dashboard')" aria-label="Volver al inicio">ZIDONG CORE</button></h1>
                 <small>SISTEMA ESPACIAL OBERON</small>
             </div>
         </div>
@@ -59,7 +59,7 @@
         <!-- 1. DASHBOARD (HOME) -->
         <section id="dashboard" class="page active">
             <!-- PROGRESO DE RANGO: compacto; se ilumina al desbloquear certificación -->
-            <button type="button" class="home-energy-battery" id="homeRankProgress" onclick="window.navigateTo('ranksLadderPage')" aria-label="Consultar progreso y certificación de rango">
+            <button type="button" class="home-energy-battery" id="homeRankProgress" onclick="window.openOberonCertification?.()" aria-label="Abrir examen de certificación">
                 <div class="battery-info-text">
                     <div class="battery-title-row">
                         <span class="battery-label" id="homeBatteryLabel">⚡ PROGRESO DE RANGO</span>
@@ -75,6 +75,8 @@
                     <span class="rank-ready-label" id="homeRankReadyLabel" aria-live="polite">SIGUIENTE RANGO EN PROGRESO</span>
                 </div>
             </button>
+
+            <div class="home-cybercat-guide" aria-label="Cyber Cat, asistente de OBERON"><img src="cyber_cat.gif" alt="Cyber Cat"><div><b>NEKO-BOT 9000</b><small>Asistente de la tripulación OBERON</small></div></div>
 
             <!-- TARJETAS PRINCIPALES UNIFICADAS -->
             <div class="main-modes-grid home-top-grid">
@@ -390,7 +392,7 @@
             <div class="profile-v4-heading"><span class="eyebrow">OBERON · ARCHIVO DE TRIPULANTE</span><h2>Perfil del tripulante</h2><p>Tu identidad y trayectoria dentro del sistema.</p></div>
             <article class="profile-v4-hero">
                 <div class="profile-v4-avatar"><div class="avatar-large" id="profileAvatar">NU</div><span class="profile-v4-orbit">✦</span></div>
-                <div class="profile-v4-identity" id="profilePresentationCard" role="button" tabindex="0" aria-label="Cambiar tarjeta de presentación" onclick="window.openPresentationCardPicker?.()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openPresentationCardPicker?.()}"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div><span class="presentation-edit-hint">✦ CAMBIAR TARJETA</span></div>
+                <div class="profile-v4-identity" id="profilePresentationCard" role="button" tabindex="0" aria-label="Cambiar tarjeta de presentación" onclick="window.openPresentationCardPicker?.()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openPresentationCardPicker?.()}"><small>IDENTIDAD REGISTRADA</small><h3 id="profileName">New user</h3><span id="profileRankBadge" class="profile-v4-rank">⚡ Cadete</span><div class="profile-v4-level">RANGO <b id="profileLevel">01</b></div><span class="presentation-edit-hint" aria-hidden="true">✎</span></div>
                 <div class="profile-v4-stats">
                     <div><b id="profileStreak">0 Días</b><small>RACHA</small></div>
                     <div><b id="profileCompleted">0</b><small>ACTIVIDADES</small></div>

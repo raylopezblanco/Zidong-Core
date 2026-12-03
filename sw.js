@@ -1,9 +1,17 @@
-const CACHE_NAME = 'zidong-v87-presentation-card-picker';
+const CACHE_NAME = 'zidong-v88-fix-pack';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './style.css',
   './Banner%201.jpg',
+  './Banner%202.jpg',
+  './Banner%20Mundos.jpg',
+  './Banner%20Survival.jpg',
+  './Banner%20Puzzle.jpg',
+  './Banner%20PVP.jpg',
+  './Banner%20DayliMission.jpg',
+  './Medalla%20Rayo.jpg',
+  './cyber_cat.gif',
   './bg-station.jpg',
   './cyberdog.gif',
   './audio.js',

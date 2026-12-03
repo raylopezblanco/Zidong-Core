@@ -100,7 +100,10 @@
     function buildMedals(ud) {
         if (typeof window.getProfileMedals === "function") {
             const m = window.getProfileMedals(ud);
-            if (Array.isArray(m) && m.length > 0) return m;
+            if (Array.isArray(m) && m.length > 0) {
+                if (!m.some(x => x.id === "medal_rayo_test")) m.push({ id: "medal_rayo_test", icon: "⚡", image: "Medalla Rayo.jpg", name: "Medalla Rayo", unlocked: true, lockedMsg: "" });
+                return m;
+            }
         }
         const completed = Array.isArray(ud.completedActivities) ? ud.completedActivities : [];
         const worlds = getWorldsList();
@@ -124,6 +127,7 @@
             unlocked: swapUnlocked,
             lockedMsg: "Logra un combo x2+ o purga 3 palabras en Hanzi-Swap para desbloquearla."
         });
+        list.push({ id: "medal_rayo_test", icon: "⚡", image: "Medalla Rayo.jpg", name: "Medalla Rayo", unlocked: true, lockedMsg: "" });
         return list;
     }
 
@@ -171,7 +175,7 @@
             badgeEl.style.cursor = m.unlocked ? "pointer" : "default";
 
             badgeEl.innerHTML = `
-                <div style="font-size:24px; display:block; margin-bottom:4px; filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? m.icon : "🔒"}</div>
+                <div style="font-size:24px;display:block;margin-bottom:4px;filter:${m.unlocked ? "none" : "grayscale(100%) opacity(0.4)"};">${m.unlocked ? (m.image ? `<img src="${m.image}" alt="${m.name}" style="width:42px;height:42px;object-fit:contain;vertical-align:middle">` : m.icon) : "🔒"}</div>
                 <span style="font-size:8px; color:#fff; font-weight:700; display:block; line-height:1.2;">${m.name}</span>
                 ${isEquipped ? '<small style="color:var(--gold); font-size:7px; font-weight:900; display:block; margin-top:2px;">EN USO ⚡</small>' : ""}
             `;

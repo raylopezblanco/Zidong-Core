@@ -198,6 +198,85 @@
     reinforcement:{recognition:[{question:'你好 significa…',options:['hola','adiós'],answer:0}],tones:[{question:'La segunda sílaba de xièxie suele ser…',options:['neutra','cuarto tono'],answer:0}],syllable:[{question:'zài contiene…',options:['z + ai + cuarto tono','ai + z'],answer:0}],method:[{question:'Una rutina útil es…',options:['observar, predecir y escuchar','ignorar el audio'],answer:0}]}
   });
 
+  // OBERON · ARCHIVO DE ORIGEN Y CONSTRUCCIÓN VISUAL (primera entrega)
+  const readyUnitLesson = (unitIndex, lessonIndex, data) => Object.assign(
+    units[unitIndex].lessons[lessonIndex], { status:'ready', duration:15, ...data }
+  );
+
+  readyUnitLesson(1, 0, {
+    objective:'Reconocer qué es un Hanzi y observar cómo una representación visual puede cambiar a través de la historia.',
+    phases:{
+      discovery:{title:'Un Hanzi es más que un dibujo',text:'Los Hanzi son caracteres de la escritura china. Algunos caracteres antiguos comenzaron como representaciones de objetos o formas reconocibles; con el tiempo, sus trazos cambiaron y se estandarizaron. Otros caracteres se formaron mediante principios distintos, así que no todos pueden explicarse como dibujos.',key:'Primero identifica el carácter actual; después investiga qué evidencia existe sobre su historia.'},
+      anatomy:{title:'Tres capas para estudiar un carácter',items:[
+        {label:'Forma actual',detail:'El carácter que debes reconocer y escribir hoy.'},
+        {label:'Forma histórica',detail:'Una forma antigua documentada. Su aspecto depende de la época y del tipo de inscripción.'},
+        {label:'Significado y lectura',detail:'El significado y el Pinyin permiten relacionar la escritura con el idioma hablado.'}
+      ]},
+      memory:{title:'Observa como explorador',text:'Compara la silueta general antes de fijarte en cada trazo. La ilustración puede ayudarte a recordar, pero una semejanza visual por sí sola no demuestra el origen de un carácter.'},
+      etymology:{available:false,note:'Esta lección introduce el método de observación. Para afirmar un origen concreto necesitaremos una fuente paleográfica fiable para cada carácter.'},
+      originVisual:{title:'Archivo de Origen · Tortuga',image:'Hanzi Tortuga.png',alt:'Lámina demostrativa de tortuga, pictograma y carácter',hanzi:'龟',traditional:'龜',pinyin:'guī',meaning:'tortuga',note:'La lámina que compartiste muestra 亀, una forma japonesa. En mandarín estándar se utiliza 龟 en escritura simplificada y 龜 en tradicional. Conservamos tu imagen como referencia visual demostrativa; no la presentamos como prueba paleográfica definitiva.'},
+      pronunciation:{title:'Lee el carácter',examples:[{hanzi:'龟',pinyin:'guī',tone:1,meaning:'tortuga · forma simplificada'},{hanzi:'龜',pinyin:'guī',tone:1,meaning:'tortuga · forma tradicional'}],note:'Las dos formas corresponden a la misma palabra y pronunciación en mandarín. La diferencia está en el sistema de escritura.'},
+      examples:[{hanzi:'乌龟',pinyin:'wūguī',meaning:'tortuga'},{hanzi:'龟',pinyin:'guī',meaning:'tortuga · carácter aislado'}]
+    },
+    practice:{instructions:'Comprueba que puedes distinguir la forma moderna, la lectura y el valor de una ilustración histórica.',exercises:[
+      {id:'origin_q1',tag:'hanzi_today',type:'choice',question:'¿Cuál es la forma simplificada usada en mandarín para “tortuga”?',options:['龟','亀','马'],answer:0,explanation:'龟 es la forma simplificada china; 龜 es la tradicional. 亀 es una forma japonesa.'},
+      {id:'origin_q2',tag:'evidence',type:'choice',question:'¿Una semejanza entre un dibujo y un carácter demuestra por sí sola su origen?',options:['Sí, siempre','No; hace falta evidencia histórica','Solo si el dibujo tiene color'],answer:1,explanation:'La semejanza ayuda a memorizar, pero la etimología requiere evidencia histórica.'},
+      {id:'origin_q3',tag:'reading',type:'choice',question:'¿Cuál es el Pinyin de 龟?',options:['guī','mǎ','yú'],answer:0,explanation:'龟 se pronuncia guī, con primer tono.'}
+    ]},
+    reinforcement:{hanzi_today:[{question:'La forma simplificada china de tortuga es…',options:['龟','亀'],answer:0}],evidence:[{question:'Para confirmar una etimología se necesita…',options:['evidencia histórica','solo una semejanza visual'],answer:0}],reading:[{question:'龟 se lee…',options:['guī','yú'],answer:0}]}
+  });
+
+  readyUnitLesson(2, 0, {
+    objective:'Distinguir caracteres pictográficos y relacionar una forma visual con su significado sin confundir memoria y etimología.',
+    phases:{
+      discovery:{title:'Algunos caracteres conservan una pista visual',text:'Los caracteres pictográficos representan de manera estilizada objetos o fenómenos. Sus formas modernas suelen ser mucho más abstractas que las representaciones antiguas. La relación puede reconocerse mejor al comparar ejemplos históricos documentados.',key:'Un pictograma es una categoría de formación; no significa que todos los Hanzi sean dibujos.'},
+      anatomy:{title:'Ejemplos que puedes observar',items:[
+        {label:'日 · rì · sol',detail:'Su forma antigua se relaciona con una representación del sol; el carácter moderno es cuadrado y convencional.'},
+        {label:'山 · shān · montaña',detail:'Sus formas antiguas muestran picos o elevaciones; hoy se escribe con tres trazos principales.'},
+        {label:'木 · mù · árbol',detail:'Su estructura puede asociarse con tronco y ramas. Es también un componente frecuente en otros caracteres.'}
+      ]},
+      memory:{title:'De la silueta al carácter',text:'Primero observa el objeto, luego identifica qué rasgo visual ayuda a recordarlo y finalmente aprende la forma estándar. No agregues detalles que no estén en la escritura histórica documentada.'},
+      etymology:{available:false,note:'Los ejemplos son una introducción al principio pictográfico. Las formas antiguas concretas deben consultarse en repertorios paleográficos antes de producir láminas históricas.'},
+      constructionVisual:{title:'Tres caracteres para empezar',sequences:[
+        {items:[{hanzi:'日',label:'Sol',hint:'círculo / disco'},{hanzi:'山',label:'Montaña',hint:'picos'},{hanzi:'木',label:'Árbol',hint:'tronco y ramas'}],caption:'Relaciona cada carácter con su concepto; la ilustración es una ayuda de memoria.'}
+      ]},
+      pronunciation:{title:'Escucha y reconoce',examples:[{hanzi:'日',pinyin:'rì',tone:4,meaning:'sol / día'},{hanzi:'山',pinyin:'shān',tone:1,meaning:'montaña'},{hanzi:'木',pinyin:'mù',tone:4,meaning:'árbol / madera'}],note:'Escucha el Pinyin y observa que cada carácter tiene una sílaba y un tono.'},
+      examples:[{hanzi:'日',pinyin:'rì',meaning:'sol / día'},{hanzi:'山',pinyin:'shān',meaning:'montaña'},{hanzi:'木',pinyin:'mù',meaning:'árbol / madera'}]
+    },
+    practice:{instructions:'Relaciona cada carácter con su significado.',exercises:[
+      {id:'pict_q1',tag:'sun',type:'choice',question:'¿Qué significa 日?',options:['Sol / día','Montaña','Árbol'],answer:0,explanation:'日 significa sol y también día según el contexto.'},
+      {id:'pict_q2',tag:'mountain',type:'choice',question:'¿Qué carácter significa montaña?',options:['木','山','日'],answer:1,explanation:'山 significa montaña.'},
+      {id:'pict_q3',tag:'tree',type:'choice',question:'¿Qué significa 木?',options:['Agua','Fuego','Árbol / madera'],answer:2,explanation:'木 significa árbol o madera.'}
+    ]},
+    reinforcement:{sun:[{question:'日 significa…',options:['sol / día','montaña'],answer:0}],mountain:[{question:'山 significa…',options:['árbol','montaña'],answer:1}],tree:[{question:'木 significa…',options:['árbol / madera','sol'],answer:0}]}
+  });
+
+  readyUnitLesson(2, 2, {
+    objective:'Explorar cómo ciertos caracteres combinan componentes con relaciones de significado y utilizar asociaciones visuales para recordarlos.',
+    phases:{
+      discovery:{title:'Un carácter puede reunir componentes',text:'Algunos caracteres se forman combinando elementos que aportan significado. En Academy los estudiaremos observando sus piezas y su relación. La explicación histórica de cada compuesto debe distinguirse de una asociación moderna creada para memorizar.',key:'Descompón, observa la relación y después vuelve a leer el carácter completo.'},
+      anatomy:{title:'Dos familias para explorar',items:[
+        {label:'人 → 从 → 众',detail:'人 significa persona. 从 se relaciona con seguir o acompañar; 众 significa multitud. La secuencia sirve para visualizar una, dos y tres figuras humanas.'},
+        {label:'木 → 林 → 森',detail:'木 significa árbol o madera; 林 significa arboleda o bosquecillo; 森 significa bosque denso.'},
+        {label:'Composición y etimología',detail:'La distribución de componentes es observable. La historia de cómo surgió cada forma debe verificarse por separado; una regla visual no explica automáticamente su origen.'}
+      ]},
+      memory:{title:'Construye por capas',text:'Imagina que colocas una pieza a la vez. Pronuncia el carácter completo y relaciona su forma con el significado. Esta técnica ayuda a recordar, pero no sustituye el aprendizaje de trazos y orden de escritura.'},
+      etymology:{available:false,note:'Las secuencias de esta lección se presentan como análisis de componentes y recurso didáctico. No se afirma que el significado histórico de cada carácter se originara literalmente contando figuras.'},
+      constructionVisual:{title:'Construcción visual · Personas y árboles',sequences:[
+        {items:[{hanzi:'人',label:'Persona',hint:'una figura'},{hanzi:'从',label:'Seguir',hint:'dos figuras'},{hanzi:'众',label:'Multitud',hint:'tres figuras'}],caption:'Observa cómo la secuencia ayuda a recordar persona, seguir y multitud. Es una asociación visual didáctica, no una explicación completa de la etimología.'},
+        {items:[{hanzi:'木',label:'Árbol',hint:'un árbol'},{hanzi:'林',label:'Arboleda',hint:'dos árboles'},{hanzi:'森',label:'Bosque denso',hint:'tres árboles'}],caption:'Esta familia permite reconocer visualmente la repetición del componente 木.'}
+      ]},
+      pronunciation:{title:'Escucha los caracteres',examples:[{hanzi:'人',pinyin:'rén',tone:2,meaning:'persona'},{hanzi:'从',pinyin:'cóng',tone:2,meaning:'seguir / desde'},{hanzi:'众',pinyin:'zhòng',tone:4,meaning:'multitud'},{hanzi:'木',pinyin:'mù',tone:4,meaning:'árbol / madera'},{hanzi:'林',pinyin:'lín',tone:2,meaning:'arboleda'},{hanzi:'森',pinyin:'sēn',tone:1,meaning:'bosque denso'}],note:'Escucha cada carácter por separado y repite su tono.'},
+      examples:[{hanzi:'众人',pinyin:'zhòngrén',meaning:'multitud de personas'},{hanzi:'森林',pinyin:'sēnlín',meaning:'bosque'}]
+    },
+    practice:{instructions:'Identifica el significado y los componentes de cada familia.',exercises:[
+      {id:'compound_q1',tag:'people',type:'choice',question:'¿Qué carácter se usa para “multitud”?',options:['人','从','众'],answer:2,explanation:'众 significa multitud.'},
+      {id:'compound_q2',tag:'trees',type:'choice',question:'¿Cuál significa bosque denso?',options:['木','林','森'],answer:2,explanation:'森 significa bosque denso; está compuesto visualmente por tres 木.'},
+      {id:'compound_q3',tag:'memory',type:'choice',question:'¿Qué representa mejor la secuencia 人 → 从 → 众 en esta lección?',options:['Una asociación visual para recordar','Una regla que explica el origen de todos los Hanzi','Una secuencia de tonos'],answer:0,explanation:'Es una asociación visual útil; la etimología de cada carácter requiere evidencia histórica.'}
+    ]},
+    reinforcement:{people:[{question:'众 significa…',options:['multitud','árbol'],answer:0}],trees:[{question:'森 significa…',options:['bosque denso','persona'],answer:0}],memory:[{question:'La secuencia visual es…',options:['ayuda para recordar','prueba etimológica universal'],answer:0}]}
+  });
+
   // Metadatos explícitos para que motor e interfaz puedan localizar cada lección.
   units.forEach((unit) => unit.lessons.forEach((lesson) => {
     lesson.unitId = unit.id;

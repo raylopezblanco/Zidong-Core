@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidong-v84-identity-banner-fix';
+const CACHE_NAME = 'zidong-v85-academy-origin-build';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -31,6 +31,7 @@ const STATIC_ASSETS = [
   './academy-engine.js',
   './academy-module.js',
   './Panda%20Shifu.gif',
+  './Hanzi%20Tortuga.png',
   './hanzi-swap.js',
   './vs-battle.js',
   './career-mode.js',
